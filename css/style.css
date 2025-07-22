@@ -1,0 +1,64 @@
+body {
+    background-color:#262626;
+    color: white;
+    font-family: Arial, sans-serif; 
+    margin: 20px;
+}
+
+h1 {
+    font-size: 150%;
+    font-weight: bold;
+    color: white;
+}
+
+p {
+    font-weight: bold;
+    font-size: 100%;
+    color: white;
+}
+
+p3 {
+    text-decoration: underline;  
+    font-size: 100%;
+    color: white;
+}
+
+/* for the note below the search box */
+p1 {
+    font-size: 70%;
+    color: white;
+    font-style: italic;
+}
+
+/* for error messages */
+p2 {
+    color: red;
+}
+
+/* the results section should be initially invisible */
+section#results {
+    display: none;
+}
+
+table {
+    width: 100%; 
+    max-width: 100%; 
+    border-collapse: collapse; 
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid whitesmoke;
+    color: white;
+    text-align: left;
+    word-wrap: break-word; 
+    white-space: normal;
+}
+
+.sequence-container {
+    max-width: 400px; /* Restrict width for better formatting */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: wrap; /* Ensures text breaks instead of scrolling */
+    display: block;
+    font-family: monospace; /* Keeps sequence formatting clean */
+}
