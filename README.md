@@ -8,8 +8,8 @@ https://github.com/agarc102?tab=repositories
 Utilizes tools published at:
 https://rest.uniprot.org/uniprotkb/
 
-* fetch_isoforms(protein) retrieves isoform ID and name directly from UniProtKB API
-* fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
+	fetch_isoforms(protein) retrieves isoform ID and name directly from UniProtKB API
+	fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
 
 The tool supports structural and functional comparisons of isoforms using sequence metadata 
 retrieved from UniProtKB.
