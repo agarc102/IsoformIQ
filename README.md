@@ -26,7 +26,7 @@ IsoformIQ was developed as part of a proteomic study led by the JHU Wilmer Eye I
 
 **Are protein isoforms biologically distinct enough to warrant separate consideration in pathogenesis research, or are their differences negligible?**
 
-* REFERENCE * 
+* REFERENCE 
  
 Zhang, P., Zhu, M., Zhao, Y., Qian, J., Dufresne, C., Turner, R., Semba, R. D., & Solomon, S. D. (2017).  
 *A proteomic approach to understanding the pathogenesis of idiopathic macular hole formation.*  
