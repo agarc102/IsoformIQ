@@ -1,4 +1,4 @@
-* ABOUT *
+* ABOUT
 
 This tool is a web-based front-end for querying and comparing protein isoforms using UniProtKB. Users can enter a protein accession in UniProtKB format (either Swiss-Prot or TrEMBL), retrieve its available isoforms, and select two isoforms compare. The tool is designed to be user friendly. The results are intended to be useable for research and in a format that is understood by both a biologist and a clinician. 
 
@@ -8,8 +8,8 @@ https://github.com/agarc102?tab=repositories
 Utilizes tools published at:
 https://rest.uniprot.org/uniprotkb/
 
-        * fetch_isoforms(protein) retrieves isoform ID and name directly from UniProtKB API
-	* fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
+* fetch_isoforms(protein) retrieves isoform ID and name directly from UniProtKB API
+* fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
 
 The tool supports structural and functional comparisons of isoforms using sequence metadata 
 retrieved from UniProtKB.
@@ -18,7 +18,7 @@ More info: https://www.uniprot.org/help/programmatic_access
 
 ---
 
-* BACKGROUND *
+* BACKGROUND
 
 Proteomics is the large-scale study of protein structure and function, offering insights into the biological systems of organisms. One key application is identifying the molecular mechanisms underlying disease pathology. By comparing protein expression profiles between healthy and diseased states, researchers can uncover biological pathways involved in disease development.
 
@@ -34,7 +34,7 @@ Clinical Proteomics, 14, 37. [https://doi.org/10.1186/s12014-017-9172-y](https:/
 
 ---
 
-* DETAILED USAGE *
+* DETAILED USAGE
 
 1. Enter a protein accession in the search box.  
    	- Autocomplete suggests valid protein accession IDs from UniProtKB.  
@@ -52,7 +52,7 @@ Clinical Proteomics, 14, 37. [https://doi.org/10.1186/s12014-017-9172-y](https:/
 
 ---
 
-* DEMO DATA *
+* DEMO DATA
 
 Example protein data can be tested using the following accession numbers:  
 	- P02458 : Collagen alpha-1(II) chain
