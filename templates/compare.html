@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Protein Isoform Comparison Tool</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body>
+    <h1>Protein Isoform Comparison Tool</h1>
+    <br> <br>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Isoform</th>
+                <th>{{ isoform1 }}</th>
+                <th>{{ isoform2 }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Structural Difference</td>
+                <td><div class="sequence-container">{{ data1['sequence'] }}</div></td>
+                <td><div class="sequence-container">{{ data2['sequence'] }}</div></td>
+            </tr>
+            <tr>
+                <td>Sequence Length</td>
+                <td>{{ data1['length'] }}</td>
+                <td>{{ data2['length'] }}</td>
+            </tr>            
+            <tr>
+                <td>Functional Difference</td>
+                <td>{{ data1['function'] }}</td>
+                <td>{{ data2['function'] }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Button to return to original page -->
+    <br>
+    <button onclick="window.location.href='./search.html';">Go Back</button>
+</body>
+</html>
