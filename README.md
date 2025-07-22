@@ -55,16 +55,19 @@ Clinical Proteomics, 14, 37. [https://doi.org/10.1186/s12014-017-9172-y](https:/
 * DEMO DATA
 
 Example protein data can be tested using the following accession numbers:  
-	- P02458 : Collagen alpha-1(II) chain
-		-- P02458-2 : Isoform 2 of Collagen alpha-1(II) chain
- 		-- P02458-1 : Isoform 1 of Collagen alpha-1(II) chain
- 		-- P02458-3 : Isoform 3 of Collagen alpha-1(II) chain
-	- P05388 : Large ribosomal subunit protein uL10
- 		-- P05388-1 : Isoform 1 of Large ribosomal subunit protein uL10
-		-- P05388-2 : Isoform 2 of Large ribosomal subunit protein uL10
-	- P17519 : Protein P1
-		-- P17519-1 : Isoform Protein P1 of Protein P1
-		-- P17520-1 : Isoform RNA-directed RNA polymerase of Protein P1
+
+	P02458 : Collagen alpha-1(II) chain
+		P02458-1 : Isoform 1 of Collagen alpha-1(II) chain
+  		P02458-2 : Isoform 2 of Collagen alpha-1(II) chain
+		P02458-3 : Isoform 3 of Collagen alpha-1(II) chain
+  
+	P05388 : Large ribosomal subunit protein uL10
+		P05388-1 : Isoform 1 of Large ribosomal subunit protein uL10
+		P05388-2 : Isoform 2 of Large ribosomal subunit protein uL10
+	
+ 	P17519 : Protein P1
+		P17519-1 : Isoform Protein P1 of Protein P1
+		P17520-1 : Isoform RNA-directed RNA polymerase of Protein P1
 
 
 For additional protein accession numbers, visit UniProtKB's database:  
