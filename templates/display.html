@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+		<meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+	</head>
+
+  <body>
+      <h1>Protein Isoform Comparison Tool</h1>
+      <br>
+      <p>Protein Accession: {{ protein }}</p>
+      <br>
+
+      <!-- Error handeling -->
+      {% if error %}
+        <p2>{{ error }}</p2>
+      
+      {% else %}
+        <p3>Select two isoforms to compare:</p3>
+        <br>
+
+        <!-- Compare form to select two isoforms for comparasion -->
+        <form id="compare-form" method="get" action="comparison.cgi">
+
+        <!-- Loop to display each isoform-->
+        {% for isoform in isoforms %}
+            <input type="checkbox" name="isoform[]" value="{{ isoform.id }}"> {{ isoform.id }} : {{ isoform.value }}<br>
+        {% endfor %}
+
+            <button type="submit">Compare</button>
+        </form>
+
+      {% endif %}
+  </body>
+
+</html>
