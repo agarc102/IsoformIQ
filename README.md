@@ -21,7 +21,7 @@ Proteomics is the large-scale study of protein structure and function, offering 
 
 IsoformIQ was developed as part of a proteomic study led by the Wilmer Eye Institute at Johns Hopkins University and sponsored by the JAEB Center for Health Research. The study focuses on understanding the pathophysiology of idiopathic macular holes. As the research progresses into validating a list of proteins of interest (POIs) discovered through mass spectrometry, one critical task is determining whether different isoforms of a given protein exhibit unique biological characteristics that justify treating them as distinct entities in clinical research. 
 
-This bioinformatic tool addresses the central question: *Are protein isoforms biologically distinct enough to warrant separate consideration in pathogenesis research, or are their differences negligible?*
+This bioinformatic tool addresses the central question: *Are protein isoforms biologically distinct enough to warrant separate consideration in pathogenesis research?*
 
 * **REFERENCE** 
  
