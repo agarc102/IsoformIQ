@@ -2,12 +2,13 @@
 
 **IsoformIQ** is a bioinformatics tool designed to evaluate the biological distinctiveness of protein isoforms. It supports structural and functional comparisons of isoforms by retrieving sequence metadata directly from UniProtKB’s RESTful API. Designed with usability in mind, IsoformIQ presents results in a format that is intuitive for both biologists and clinicians, bridging the gap between molecular data and clinical interpretation.
 
-Source code can be obtained here:
+Source code:
 https://github.com/agarc102/IsoformIQ
 
-Utilizes tools published at:
+Powered by UniProtKB API:
 https://rest.uniprot.org/uniprotkb/
 
+Key Functions:
 	fetch_isoforms(protein) retrieves isoform ID and name directly from UniProtKB API
 	fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
 
