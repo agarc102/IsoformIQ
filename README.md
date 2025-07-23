@@ -32,6 +32,8 @@ Clinical Proteomics, 14, 37. [https://doi.org/10.1186/s12014-017-9172-y](https:/
 ---
 
 * **DETAILED USAGE**
+  
+IsoformIQ is a web-based front-end bioinformatic tool for querying and comparing protein isoforms using UniProtKB.
 
 1. Enter a protein accession in UniProtKB format (either Swiss-Prot or TrEMBL) into the search box.  
    	- Autocomplete suggests valid protein accession IDs from UniProtKB.  
