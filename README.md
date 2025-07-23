@@ -8,7 +8,9 @@ Key Functions:
 	fetch_isoform_data(isoform) retrieves additional data on isoform directly from UniProtKB API 
 
 Source code: https://github.com/agarc102/IsoformIQ
+
 Powered by UniProtKB API: https://rest.uniprot.org/uniprotkb/
+
 More info: https://www.uniprot.org/help/programmatic_access
 
 ---
