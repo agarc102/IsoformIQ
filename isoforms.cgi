@@ -1,90 +1,87 @@
 #!/usr/bin/env python3
 
-import cgi, json
-import requests
+import requests, json, sys
 import jinja2
 import os
 import urllib.parse
 
 # Set up Jinja2 template loader
-# Tell the template loader where to search for template files
-templateLoader = jinja2.FileSystemLoader( searchpath="./templates" )
-
-# Create environment and load the template
+templateLoader = jinja2.FileSystemLoader(searchpath="./templates")
 env = jinja2.Environment(loader=templateLoader, extensions=['jinja2.ext.loopcontrols'])
 template = env.get_template('display.html')
 
-# Define UniProtKB APIs using its URL
-UNIPROT_API = "https://rest.uniprot.org/uniprotkb/"
-
-# Function to retrieve isoforms from UniprotKB
+# Function to retrieve isoforms from UniProtKB
 def fetch_isoforms(protein):
-    response = requests.get(f"{UNIPROT_API}{protein}.json")
 
-    # Error handeling
-    if response.status_code != 200:
+    params = {"fields": "accession,protein_name,cc_alternative_products"}
+    headers = {"accept": "application/json"}
+    base_url = f"https://rest.uniprot.org/uniprotkb/{protein}"
+
+    #response = requests.get(base_url, headers=headers, params=params)
+
+    #if not response.ok:
+    #    print(f"<h2>Error fetching data: {response.status_code} - {response.reason}</h2>")
+    #   return None
+
+    try:
+        response = requests.get(base_url, params=params)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching data: {e}")
         return None
 
     # Convert API response to JSON format
-    data = response.json() 
+    data = response.json()
 
     # Initialize an empty list to store isoform data
     isoforms = []
 
-    # Retreive isofrom data from UniProtKB and store in append to isoforms list
+   # Retreive isofrom data from UniProtKB and store in append to isoforms list
     for product in data.get("comments", []):
-        if product.get("commentType") == "ALTERNATIVE PRODUCTS":
-            for isoform in product.get("isoforms", []):
-                isoform_id = isoform.get("isoformIds", [])
-                isoform_name = isoform.get("name", {}).get("value", "Unnamed Isoform")
-                protein_name = data.get("proteinDescription", {}).get("recommendedName", {}).get("fullName", {}).get("value", "Unknown Protein") 
+            if product.get("commentType") == "ALTERNATIVE PRODUCTS":
+                for isoform in product.get("isoforms", []):
+                    isoform_id = isoform.get("isoformIds", [])
+                    isoform_name = isoform.get("name", {}).get("value", "Unnamed Isoform")
+                    protein_name = data.get("proteinDescription", {}).get("recommendedName", {}).get("fullName", {}).get("value", "Unknown Protein")
+                    #print(f"Debug: Isoform ID = {isoform_id}")
 
-                # Store only if an isoformId exists
-                if isoform_id:
-                    isoforms.append({"id": isoform_id[0], "value": f"Isoform {isoform_name} of {protein_name}"})
+                    if isoform_id:
+                        isoforms.append({
+                            "id": isoform_id[0],
+                            "value": f"Isoform {isoform_name} of {protein_name}"})
 
-    return isoforms if isoforms else None                    
+    return isoforms if isoforms else None
 
-    # Debugging statements... to view full JSON response
-    #print("<h2>Full UniProtKB Response:</h2>")
-    #print("<pre>")
-    #print(json.dumps(data, indent=4))  # Print everything in JSON format
-    #print("</pre>")
-
-    # Debugging statements... to view extracted isoforms to confirm storage
-    #print("<h2>Extracted Isoforms:</h2>")
-    #print("<pre>")
-    #print(json.dumps(isoforms, indent=4))  # Print structured isoform list
-    #print("</pre>")
-
+# Main CGI handler
 def main():
-    print("Content-Type: text/html\n\n")
 
-    # Parse get request query parameters manually
+    # Parse GET request query parameters
     query_string = os.environ.get("QUERY_STRING", "")
     params = urllib.parse.parse_qs(query_string)
 
-    # Extract protein accession
-    protein = params.get("protein", [""])[0]  
+    print(f"<p>Test #9</p>")
 
-    # Error handeling   
+    # Extract protein accession
+    protein = params.get("protein", [""])[0]
+    format_type = params.get("format", ["html"])[0]  # default to HTML
+
+
     if not protein:
+        print("Cache-Control: no-store") #reinforce no-cache behavior
+        print("Content-Type: text/html\n")
         print("<h2>Error: No protein accession provided.</h2>")
         return
 
     # Get list of isoforms for the given protein accession
     isoform_list = fetch_isoforms(protein)
 
-     Debugging isoform list
-    if isoform_list is None:
-        print("<h2>Debug: No isoforms found.</h2>")
-    else:
-        print("<h2>Debug: Extracted Isoforms</h2>")
-        print("<pre>")
-        print(json.dumps(isoform_list, indent=4))  # Prints list of extracted isoforms
-        print("</pre>")
+    if format_type == "json":
+        print("Cache-Control: no-store")
+        print("Content-Type: application/json\n")
+        print(json.dumps({"protein": protein, "isoforms": isoform_list or []}))
+        return
 
-    # Render the HTML template with the results
+    #Render the HTML template with the results
     if isoform_list is None:
         print(template.render(protein=protein, isoforms=[], error="No isoforms found."))
     else:
