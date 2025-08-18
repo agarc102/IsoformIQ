@@ -1,86 +1,45 @@
-// Function to execute search via an AJAX call
-$(document).ready(function() {
-    $("#protein").autocomplete({
-        source: function(request, response) {
-            $.ajax({
-                url: `https://rest.uniprot.org/uniprotkb/search?query=${request.term}&fields=accession&size=50`, // Fetch more results for filtering
-                dataType: "json",
-                success: function(data) {
-                    if (!data.results) return;
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Protein Comparison Tool</title>
 
-                    // Ensure results start with the user's input
-                    let proteinSuggestions = data.results
-                        .map(item => item.primaryAccession)
-                        .filter(accession => accession.startsWith(request.term));
-                    // Send filtered results to autocomplete dropdown
-                    response(proteinSuggestions);  
-                },
-                error: function(jqXHR, textStatus, errorThrown) {
-                    console.error("Autocomplete AJAX Error:", textStatus, errorThrown);
-                }
-            });
-        },
-        // Start autocomplete dropdown after typing at least 2 characters
-        minLength: 2  
-    });
-});
+		<!--[if IE]>
+		<script src="https://github.com/agarc102/IsoformIQ/blob/main/isoforms.cgi"></script>
+		<![endif]-->
+		<link rel="stylesheet" type="text/css" href="css/style.css" />
+		<link rel="stylesheet" type="text/css" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"/>
+		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.1/jquery.min.js"></script>
+		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+		<script type="text/javascript" src="js/search.js"></script>
+	</head>
 
-// Prevents page refresh
-document.getElementById("protein_search").addEventListener("submit", function(event) {
-    event.preventDefault();
-});
+	<body id="home">
+			<h1>Protein Isoform Comparison Tool</h1>
 
-// Prevents full page reload
-document.getElementById("search").addEventListener("click", async function(event) {
-    event.preventDefault();
+		<!-- Search form to query protein accession -->
+		<form name="protein_search" id="protein_search" method='get' action='./isoforms.cgi' >
 
-    // Search button functionality
-    let proteinAccession = document.getElementById("protein").value.trim();
+			<!-- Text box to promt user for protein accession -->
+			<br> <br>
+				<label for="protein">Enter Protein Accession Here</label>
+				<input id="protein" type="text" name="protein" value="" placeholder="P02458"/>
 
-    if (!proteinAccession) {
-        alert("Please enter a valid protein accession number.");
-        return;
-    }
 
-    try {
-        let response = await fetch(`./isoforms.cgi?protein=${proteinAccession}`);
-        let data = await response.json();
-        console.log("Debug: Received JSON response:", data);
+				<!-- <input id="protein" type="text" name="protein" value="" autofocus="autofocus" placeholder="P02458" list="protein-suggestions"/>
 
-        let isoforms = data.isoforms || [];  // Ensure isoforms exist
+			Datalist for autocomplete dropdown 
+			<datalist id="protein-suggestions"></datalist> -->
 
-        if (isoforms.length === 0) {
-            document.getElementById("isoform-list").innerHTML = `<p>No isoforms found for ${proteinAccession}.</p>`;
-            return;
-        }
+				<!-- Search button to trigger search-->
+			<button type="submit" id="search">Search</button>
+		</form>
 
-        // Generate list with checkboxes for selection
-        let html = "<h3>Select two isoforms to compare:</h3><form id='compare-form'>";
-        isoforms.forEach((isoform) => {
-            html += `<input type='checkbox' name='isoform' value='${isoform.id}'> ${isoform.id} - ${isoform.name}<br>`;
-        });
-        html += "<button type='button' id='compare-button'>Compare</button></form>";
-        document.getElementById("isoform-list").innerHTML = html;
+		<p1>Note: Accession must be in UniProtKB format (Swiss-Prot e.g. P02458 or TrEMBL e.g. A0AAG2UUW0)</p1>
 
-        // Redirect compare button to comparison.cgi
-        document.getElementById("compare-button").addEventListener("click", function() {
-            let selected = document.querySelectorAll("input[name='isoform']:checked");
+		<!-- Display list of isoforms -->
+		<div id="isoform_list"></div>
 
-            if (selected.length !== 2) {
-                alert("Please select exactly two isoforms.");
-                return;
-            }
+	</body>
 
-            let isoform1 = selected[0].value;
-            let isoform2 = selected[1].value;
-
-            // Redirect to comparison.cgi with selected isoforms
-            window.location.href = `comparison.cgi?isoform1=${isoform1}&isoform2=${isoform2}`;
-        });
-
-    // Error handeling    
-    } catch (error) {
-        console.error("Error fetching data:", error);
-        document.getElementById("isoform-list").innerHTML = `<p>Failed to retrieve data.</p>`;
-    }
-});
+</html>
