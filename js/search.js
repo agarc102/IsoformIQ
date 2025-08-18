@@ -1,42 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<title>Protein Comparison Tool</title>
+// Prevents page refresh
+console.log("isoform_list element:", document.getElementById("isoform_list"));
+document.getElementById("protein_search").addEventListener("submit", function(event) {
+        event.preventDefault();
+});
 
-		<!--[if IE]>
-		<script src="http://bfx3.aap.jhu.edu/agarc102/project/isoforms.cgi"></script>
-		<![endif]-->
-		<link rel="stylesheet" type="text/css" href="css/style.css" />
-		<link rel="stylesheet" type="text/css" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"/>
-		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.1/jquery.min.js"></script>
-		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-		<script type="text/javascript" src="js/search.js"></script>
-	</head>
+// Prevents full page reload
+document.getElementById("search").addEventListener("click", async function(event) {
+    event.preventDefault();
 
-	<body id="home">
-	    <h1>Protein Isoform Comparison Tool</h1>
+    let proteinAccession = document.getElementById("protein").value.trim();
+    if (!proteinAccession) {
+        alert("Please enter a valid protein accession number.");
+        return;
+    }
 
-		<!-- Search form to query protein accession -->
-		<form name="protein_search" id="protein_search" method='get' action='./isoforms.cgi' >
+    let url = `./isoforms.cgi?protein=${proteinAccession}&format=json`;
+    console.log("Fetching URL:", url);
 
-			<!-- Text box to promt user for protein accession -->
-			<br> <br>
-		    <label for="protein">Enter Protein Accession Here</label>
-		    <input id="protein" type="text" name="protein" value="" autofocus="autofocus" placeholder="P02458" list="protein-suggestions"/>
-			
-			<!-- Datalist for autocomplete dropdown -->
-			<datalist id="protein-suggestions"></datalist>
+    try {
+        let response = await fetch(url, { cache: "no-store" });
+        console.log("Response status:", response.status);
+        console.log("Response ok:", response.ok);
 
-		    <!-- Search button to trigger search-->
-			<button type="submit" id="search">Search</button>
-		</form>
+        let text = await response.text();
+        console.log("Raw response:", text);
 
-		<p1>Note: Accession must be in UniProtKB format (Swiss-Prot e.g. P02458 or TrEMBL e.g. A0AAG2UUW0)</p1>
+        let data = JSON.parse(text);
+        console.log("Parsed JSON:", data);
 
-		<!-- Display list of isoforms -->
-		<div id="isoform-list"></div>
-	  
-	</body>
+        let isoforms = data.isoforms || [];
 
-</html>
+        // Continue with isoform rendering
+        if (isoforms.length === 0) {
+            document.getElementById("isoform_list").innerHTML = `<p>No isoforms found for ${proteinAccession}.</p>`;
+            return;
+            }
+
+        let html = "<h3>Select two isoforms to compare:</h3><form id='compare-form'>";
+        isoforms.forEach((isoform) => {
+            html += `<input type='checkbox' name='isoform' value='${isoform.id}'> ${isoform.id} - ${isoform.value}<br>`;
+        });
+
+        html += "<button type='button' id='compare-button'>Compare</button></form>";
+        document.getElementById("isoform_list").innerHTML = html;
+
+        document.getElementById("compare-button").addEventListener("click", function() {
+            let selected = document.querySelectorAll("input[name='isoform']:checked");
+            if (selected.length !== 2) {
+                alert("Please select exactly two isoforms.");
+                return;
+            }
+            let isoform1 = selected[0].value;
+            let isoform2 = selected[1].value;
+            window.location.href = `comparison.cgi?isoform1=${isoform1}&isoform2=${isoform2}`;
+        });
+
+    } catch (error) {
+        console.error("Fetch error:", error);
+        document.getElementById("isoform_list").innerHTML = `<p>Failed to retrieve data.</p>`;
+    }
+});
